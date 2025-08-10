@@ -1,0 +1,17 @@
+CompileFlags:
+  Remove: [
+    -mpreferred-stack-boundary=3,
+    -mindirect-branch-register,
+    -mindirect-branch=thunk-extern,
+    -fconserve-stack,
+    -fasan-shadow-offset=0xdffffc0000000000,
+    -mrecord-mcount,
+  ]
+  Add:
+    - -Wno-error=implicit-int       # 将隐式int警告降级
+
+Diagnostics:
+  # 忽略特定错误
+  Suppress: [
+    ident_list_in_fn_declaration
+  ]
